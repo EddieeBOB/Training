@@ -1,2 +1,9 @@
 #Training Data
 /potatodata
+yolo26n.pt
+
+#Streamlit GUI runtime data
+/defect_counts.csv
+
+#Downloaded test assets (third-party stock footage)
+/test_assets/

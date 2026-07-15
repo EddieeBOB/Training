@@ -10,6 +10,38 @@ dataset (Roboflow), 5 classes:
 - Potato
 - Sprouted potato
 
+## Interactive GUI
+
+`app.py` is a Streamlit app for running the trained model interactively.
+It detects potatoes from an uploaded image, a camera snapshot, or a video,
+and keeps a running tally of every non-"Potato" (defect) detection.
+
+- **Upload image(s) / Camera snapshot** — run detection on a single image
+  and see the annotated result with per-detection confidences.
+- **Video (test mode)** — step through a video frame by frame with a live
+  preview. Two sample clips are bundled in `test_assets/`: a generic
+  conveyor-belt clip and a class-coverage demo assembled from the
+  validation set that exercises all 5 classes. You can also upload your
+  own video.
+- **Log tab** — running defect counts (Damaged, Defected, Diseased-fungal,
+  Sprouted) with a bar chart and CSV export.
+
+```
+streamlit run app.py
+```
+
+![Detection result on a diseased-fungal potato](docs/screenshots/detect_result.png)
+
+Video test mode running against the class-coverage demo clip, then the
+resulting defect log:
+
+![Video test mode running, then the defect log](docs/demo.gif)
+
+![Defect log dashboard](docs/screenshots/defect_log.png)
+
+Full session recording (image upload, video test mode, log tab):
+[docs/demo.webm](docs/demo.webm)
+
 ## Training
 
 `train.py` holds the training pipeline as separate functions:
