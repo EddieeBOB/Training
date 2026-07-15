@@ -1,5 +1,7 @@
 # Potato Detection
 
+This is a computer-vision adaptation of [TomatoVision](https://github.com/EddieeBOB/simple-color-detection)
+
 YOLO26n object detector for identifying potato condition — trained on the
 [Potato Detection](https://universe.roboflow.com/vegetable-quality-detection/potato-detection-3et6q/dataset/11)
 dataset (Roboflow), 5 classes:
