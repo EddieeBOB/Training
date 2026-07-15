@@ -1,10 +1,10 @@
 task: detect
 mode: train
-model: runs/detect/train-6/weights/best.pt
+model: D:\Training\runs\detect\train-6\weights\last.pt
 data: d:\Training\Potato detection.v11i.yolo26\data.yaml
-epochs: 60
+epochs: 160
 time: null
-patience: 20
+patience: 50
 batch: 64
 imgsz: 640
 save: true
@@ -13,7 +13,7 @@ cache: disk
 device: ''
 workers: 8
 project: null
-name: train
+name: train-6
 exist_ok: false
 pretrained: true
 cls_remap: true
@@ -23,9 +23,9 @@ seed: 0
 deterministic: true
 single_cls: false
 rect: false
-cos_lr: true
+cos_lr: false
 close_mosaic: 10
-resume: false
+resume: D:\Training\runs\detect\train-6\weights\last.pt
 amp: true
 fraction: 1.0
 profile: false
@@ -71,13 +71,13 @@ simplify: true
 opset: null
 workspace: null
 nms: false
-lr0: 0.002
+lr0: 0.01
 lrf: 0.01
 momentum: 0.937
-weight_decay: 0.001
-warmup_epochs: 2
+weight_decay: 0.0005
+warmup_epochs: 3.0
 warmup_momentum: 0.8
-warmup_bias_lr: 0.1
+warmup_bias_lr: 0.0
 distill_model: null
 dis: 6.0
 box: 7.5
@@ -90,8 +90,8 @@ rle: 1.0
 angle: 1.0
 nbs: 64
 hsv_h: 0.015
-hsv_s: 0.8
-hsv_v: 0.5
+hsv_s: 0.7
+hsv_v: 0.4
 degrees: 0.0
 translate: 0.1
 scale: 0.5
@@ -101,7 +101,7 @@ flipud: 0.0
 fliplr: 0.5
 bgr: 0.0
 mosaic: 1.0
-mixup: 0.15
+mixup: 0.0
 cutmix: 0.0
 copy_paste: 0.0
 copy_paste_mode: flip
@@ -109,4 +109,4 @@ auto_augment: randaugment
 erasing: 0.4
 cfg: null
 tracker: tracktrack.yaml
-save_dir: D:\Training\runs\detect\train
+save_dir: D:\Training\runs\detect\train-6

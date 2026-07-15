@@ -1,41 +1,70 @@
 import os
+from pyexpat import model
 from ultralytics import YOLO
 
-# #Default train
-# if __name__ == '__main__':
-#     model = YOLO('yolo26n.pt')
+torchmodel = r'D:\Training\runs\detect\train\weights\best.pt'
+enginemodel = r'D:\Training\runs\detect\train\weights\best.engine'
+lastweights = r'D:\Training\runs\detect\train\weights\last.pt'
 
-#     # Construct the path to data.yaml
-#     data_yaml_path = os.path.join(os.path.dirname(__file__), 'Potato detection.v11i.yolo26', 'data.yaml')
 
-#     results = model.train(data=data_yaml_path,
-#                           epochs=160,
-#                           batch = 64,
-#                           imgsz=640,
-#                           cache = 'disk',
-#                           patience=50,
-#                           )
-    
-#New Parameters
+def default_train():
+    model = YOLO('yolo26n.pt')
+    data_yaml_path = os.path.join(os.path.dirname(__file__), 'potatodata', 'data.yaml')
+    return model.train(data=data_yaml_path,
+                        epochs=160,
+                        batch=64,
+                        imgsz=640,
+                        cache='disk',
+                        patience=50)
+
+
+def resume_train():
+    model = YOLO(lastweights)
+    return model.train(resume=True,
+                        data=r'D:\Training\potatodata\data.yaml',
+                        save_dir=r'D:\Training\runs\detect\train',
+                        epochs=100,
+                        batch=64,
+                        imgsz=640,
+                        optimizer='AdamW')
+
+
+def tune_train():
+    model = YOLO(torchmodel)
+    return model.tune(data=r'D:\Training\potatodata\data.yaml',
+                       epochs=10,
+                       iterations=100,
+                       optimizer='AdamW',
+                       batch=64,
+                       plots=False,
+                       save=False,
+                       val=False)
+
+def analyze_train():
+    model = YOLO(enginemodel)
+    return model.val(data=r'D:\Training\potatodata\data.yaml',
+                     batch=64,
+                     plots=True,
+                     save=True)
+
+def export_model():
+    model = YOLO(torchmodel)
+    return model.export(format='engine', imgsz=640, batch=64, dynamic=True, simplify=True, device='cuda:0', verbose=True, quantize=16)
+
+
+def speed_test(model_path):
+    model = YOLO(model_path)
+    metrics = model.val(data=r'D:\Training\potatodata\data.yaml',
+                         batch=64,
+                         imgsz=640,
+                         plots=False,
+                         save=False,
+                         verbose=False)
+    return metrics.speed
+
+
 if __name__ == '__main__':
-    model = YOLO('runs/detect/train-6/weights/best.pt')  # your epoch-67 checkpoint, NOT resume=True
+    print(speed_test(torchmodel))
+    print("----------")
+    print(speed_test(enginemodel))
 
-    data_yaml_path = os.path.join(os.path.dirname(__file__), 'Potato detection.v11i.yolo26', 'data.yaml')
-
-    results = model.train(data=data_yaml_path,
-                          epochs=60,             # shorter — refining, not starting over
-                          batch=64,
-                          imgsz=640,
-                          cache='disk',
-                          patience=20,
-
-                          lr0=0.002,              # lower than default 0.01 — fine-tuning, not from-scratch
-                          warmup_epochs=2,        # shorter ramp, model is already converged
-
-                          label_smoothing=0.05,
-                          weight_decay=0.001,
-                          mixup=0.15,
-                          hsv_s=0.8,
-                          hsv_v=0.5,
-                          cos_lr=True,
-                          )
