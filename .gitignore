@@ -7,3 +7,6 @@ yolo26n.pt
 
 #pycache
 __pycache__/
+
+#dsstore
+.DS_Store

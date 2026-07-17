@@ -146,3 +146,10 @@ checking for label consistency in the source dataset.
 |---|---|---|---|---|---|
 | PyTorch (`best.pt`) | 1.0 ms | 1.6 ms | 0.12 ms | **2.72 ms** | 0.781 |
 | TensorRT (`best.engine`, FP16) | 0.90ms | 0.45ms | 0.14 ms | **1.49 ms** | 0.780 |
+
+
+### Improvements/Roadmap
+- [ ] Multi Object Tracking 
+Implement tracking and counting potatoes using MoT (Multi Object Tracking). This can be done easily using YOLO's BoT-SORT or ByteTrack
+
+
